@@ -1,0 +1,124 @@
+<div class="mt-4">
+    <div>
+        <a href="/me/stored/courses">Danh sách khóa học</a>
+        <h1>khóa học đã xóa</h1>
+        <div>
+            <div class="form-field">
+                <input type="checkbox" id="checkLabel" class="check" />
+                <label for="checkLabel">Chọn tất cả</label>
+            </div>
+        </div>
+
+    </div>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Tên khóa học</th>
+                <th scope="col">Trình độ</th>
+                <th scope="col">Thời gian xóa</th>
+                <th scope="col"></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each courses}}
+            <tr>
+                <th scope="row">{{sum @index  1}}</th>
+                <td>{{this.name}}</td>
+                <td>{{this.description}}</td>
+                <td>{{this.deletedAt}}</td>
+                <td>
+                    <a href="" class="btn btn-link btn-restore" data-id="{{this._id}}">Khôi phục</a>
+                    <button type="button" class="btn btn-link"
+                        data-bs-toggle="modal"
+                        data-bs-target="#delete-course-modal"
+                        data-id="{{this._id}}">
+                        Xóa vĩnh viễn
+                    </button>
+                </td>
+            </tr>
+
+            {{else}}
+            <tr>
+                <td colspan="5" class="text-center">
+                    Thùng rác trống
+                    <a href="/me/stored/courses">Danh sách khóa học khóa học</a>
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+
+
+{{! Confirm delete course }}
+
+{{! Confirm delete course }}
+
+<div id="delete-course-modal" class="modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Xác nhận xóa khóa học</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa khóa học này không?</p>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger"   id="btn-delete-course">
+                    Xóa khóa học
+                </button>
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Hủy
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <form name="delete-course-form" method="POST">
+    </form>
+    <form name="restore-course-form" method="POST">
+    </form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const modal = document.getElementById('delete-course-modal');
+
+        var courseId
+        var btnDeleteCourse  = document.getElementById('btn-delete-course')
+        var deleteForm = document.forms['delete-course-form']
+        var restoreBtn = document.querySelectorAll('.btn-restore')
+        var restoreForm = document.forms['restore-course-form'];
+
+        modal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            courseId = button.dataset.id;
+
+            console.log(courseId);
+        });
+
+        btnDeleteCourse.onclick = function() {
+            deleteForm.action = '/courses/' +  courseId + '/force?_method=DELETE'
+            deleteForm.submit()
+        }
+
+        
+        restoreBtn.forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                var courseId = btn.dataset.id;
+
+                restoreForm.action = '/courses/' + courseId + '/restore?_method=PATCH';
+
+                restoreForm.submit();
+            });
+        });
+    });
+</script>

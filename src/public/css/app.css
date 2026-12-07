@@ -1,5 +1,53 @@
+@charset "UTF-8";
 h1 {
   color: blue;
+}
+
+.ong {
+  display: flex;
+}
+
+.cha1 {
+  flex: 3;
+}
+
+.cha2 {
+  flex: 7;
+}
+
+.hahahah {
+  display: flex;
+  align-items: center;
+  justify-items: center;
+}
+
+.aahahah {
+  margin-left: auto;
+}
+
+.ahh {
+  border: none;
+  max-width: 24px;
+  max-height: 8px;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.abbậub {
+  width: 120px;
+  margin: 0 4px;
+}
+
+.mt-4 {
+  margin-top: 120px !important;
+}
+
+.mt-4 {
+  margin-top: 40px !important;
 }
 
 /*# sourceMappingURL=app.css.map */
